@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickSlot | Appointment Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>QuickSlot</h1>
+        <p>Book your appointments easily</p>
+    </header>
+
+    <main>
+
+        <!-- Registration and Login -->
+        <section class="auth-container" id="authContainer">
+            <h2>Welcome to QuickSlot</h2>
+            <p>Create an account or log in to book appointments.</p>
+
+            <div id="registerFields">
+                <input type="text" id="registerName"
+                    placeholder="Full Name">
+            </div>
+
+            <input type="email" id="authEmail"
+                placeholder="Email Address">
+
+            <input type="password" id="authPassword"
+                placeholder="Password">
+
+            <button type="button" id="authButton">
+                Register
+            </button>
+
+            <p id="authMessage"></p>
+
+            <p class="auth-switch">
+                Already registered?
+                <a href="#" id="authSwitch">Login here</a>
+            </p>
+
+            <p class="forgot-password">
+                <a href="#" id="forgotPassword">
+                    Forgot Password?
+                </a>
+            </p>
+        </section>
+
+        <!-- Reset Password -->
+        <section id="resetContainer" class="auth-container" hidden>
+            <h2>Reset Password</h2>
+            <p>Enter your registered email and new password.</p>
+
+            <input type="email" id="resetEmail"
+                placeholder="Registered Email">
+
+            <input type="password" id="newPassword"
+                placeholder="New Password">
+
+            <button type="button" id="resetButton">
+                Reset Password
+            </button>
+
+            <p id="resetMessage"></p>
+
+            <p class="auth-switch">
+                <a href="#" id="backToLogin">Back to Login</a>
+            </p>
+        </section>
+
+        <!-- User Dashboard -->
+        <div id="userDashboard" hidden>
+            <p id="welcomeUser"></p>
+            <button type="button" id="logoutButton">
+                Logout
+            </button>
+        </div>
+
+        <!-- Appointment Booking -->
+        <section class="booking-container">
+            <h2>Book an Appointment</h2>
+            <p class="subtitle">
+                Choose your doctor and preferred time slot.
+            </p>
+
+            <form id="bookingForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label for="doctor">Select Doctor</label>
+                <select id="doctor" required>
+                    <option value="">Choose a doctor</option>
+                    <option value="Dr. Rahul">
+                        Dr. Rahul - General Physician
+                    </option>
+                    <option value="Dr. Priya">
+                        Dr. Priya - Dermatologist
+                    </option>
+                    <option value="Dr. Anil">
+                        Dr. Anil - Cardiologist
+                    </option>
+                </select>
+
+                <label for="date">Appointment Date</label>
+                <input type="date" id="date" required>
+
+                <label>Select Time Slot</label>
+                <div id="slots" class="slots-container">
+                    <p>Select a doctor and date first.</p>
+                </div>
+
+                <button type="submit" id="bookButton">
+                    Book Appointment
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+        </section>
+
+        <!-- My Appointments -->
+        <section class="appointments-container">
+            <h2>My Appointments</h2>
+            <p class="subtitle">
+                View and manage your bookings.
+            </p>
+
+            <div id="appointmentsList">
+                <p>Loading appointments...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
